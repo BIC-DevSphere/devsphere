@@ -1,0 +1,111 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,500&family=Poppins:wght@500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+  --font-sub: "Poppins", sans-serif;
+  --font-accent: "Playfair Display", serif;
+
+  --color-red: #c8102e;
+  --color-navy: #1d2d50;
+  --color-ink: #0e1730;
+  --color-light: #f2f2f2;
+  --color-slate: #6b7280;
+  --color-aqua: #01ccff;
+  --color-aqua-deep: #02667e;
+  --color-crimson: #7c0f34;
+  --color-crimson-deep: #46091d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-light);
+    color: var(--color-navy);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-red);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .bg-aqua-glow {
+    background: radial-gradient(
+      circle at 50% 45%,
+      #01ccff 0%,
+      #01a7d1 36%,
+      #028cb0 70%,
+      #02667e 100%
+    );
+  }
+
+  .bg-crimson-depth {
+    background: radial-gradient(
+      circle at 50% 45%,
+      #7c0f34 0%,
+      #670d2b 38%,
+      #5d0c27 72%,
+      #46091d 100%
+    );
+  }
+
+  .eyebrow {
+    font-family: var(--font-sub);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .grain::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 2147483647;
+    transform: translateY(-150%);
+    border-radius: 9999px;
+    background: var(--color-ink);
+    color: #fff;
+    padding: 8px 14px;
+    font: 600 14px/1.2 var(--font-sub);
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+    outline: 2px solid var(--color-aqua);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
